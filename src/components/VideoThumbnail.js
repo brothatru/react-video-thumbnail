@@ -47,6 +47,8 @@ export default class VideoThumbnail extends React.Component {
                     <canvas className="snapshot-generator" ref="canvas" ></canvas>
                     <video muted
                         className="snapshot-generator"
+                        key={videoUrl}
+                        crossOrigin={this.state.cors ? undefined : "Anonymous"}
                         ref="videoEl"
                         src={videoUrl}
                         onLoadedMetadata={() => this.setState({ metadataLoaded: true })}
@@ -80,14 +82,16 @@ export default class VideoThumbnail extends React.Component {
                 }
             }
         }
+        if (nextProps.videoUrl !== this.props.videoUrl) {
+            data.snapshot = false;
+            data.metadataLoaded = false;
+            data.dataLoaded = false;
+            data.suspended = false;
+            data.seeked = false;
+        }
         if (stateChanged) {
             this.setState(data);
         }
-    }
-
-    componentDidMount() {
-        if (!this.state.cors) this.refs.videoEl.setAttribute('crossOrigin', 'Anonymous');
-        // console.log('mount state: ', this.state)
     }
 
     /**
