@@ -16,3 +16,13 @@ test('it should render', () => {
     const { dataLoaded, metaLoaded, seeked, suspended } = thumbCmp.state();
     // expect(dataLoaded).toBe(true);
 })
+
+test('starts a fresh capture when videoUrl changes', () => {
+    const view = shallow(<VideoThumbnail videoUrl="first.mp4" />);
+    view.setState({ snapshot: 'old', seeked: true, dataLoaded: true });
+    view.setProps({ videoUrl: 'second.mp4' });
+    expect(view.find('video').prop('src')).toBe('second.mp4');
+    expect(view.state('snapshot')).toBe(false);
+    expect(view.state('seeked')).toBe(false);
+    expect(view.state('dataLoaded')).toBe(false);
+});
